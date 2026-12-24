@@ -1,3 +1,5 @@
+# etl_pipeline para crear la sesion de spark y 
+# para extraer los datos de los archivos csv, bd , etc..
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType
 

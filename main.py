@@ -1,3 +1,4 @@
+# main para ejecutar el pipeline de ETL y para llamar a las funciones varias
 from src.etl_pipeline import create_spark_session, extract_all_data
 
 
