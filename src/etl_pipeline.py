@@ -1,9 +1,12 @@
 # etl_pipeline para crear la sesion de spark y 
 # para extraer los datos de los archivos csv, bd , etc..
 import os
+import logging
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType
 from pyspark.sql import functions as F
+
+logger = logging.getLogger(__name__)
 
 
 def create_spark_session():
@@ -33,6 +36,7 @@ schema = StructType([
 ])
 
 def extract_sales_data(spark, input_path):
+    logger.info(f"Leyendo {input_path}")
     return spark.read.csv(input_path, header=True, schema=schema)
 
 def clean_customer_id(df):
@@ -87,3 +91,13 @@ def transform_order(df):
 def load_to_csv(df, output_path):
     os.makedirs(output_path, exist_ok=True)
     df.toPandas().to_csv(f"{output_path}/order.csv", index=False)
+
+def create_summary(df):
+    return(
+        df.groupBy("region")
+        .agg(
+            F.count("*").alias("pedidos"),
+            F.round(F.sum("total_amount"), 2).alias("ingresos"),
+        )
+        .orderBy(F.desc("ingresos"))
+    )
