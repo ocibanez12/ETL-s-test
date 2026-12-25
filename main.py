@@ -5,7 +5,8 @@ from src.etl_pipeline import (create_spark_session,
                               extract_all_data, 
                               transform_order,
                               load_to_csv,
-                              create_summary
+                              create_summary,
+                              top_products
 )
 
 
@@ -38,6 +39,12 @@ def main():
 
         resumen = create_summary(clean_df)
         resumen.show()
+
+        #Ejercicio 1 
+        top_sellers = top_products(clean_df, 5)
+        top_sellers.show()
+
+        #Ejercicio 2
 
         logger.info("Pipeline finalizado")
 

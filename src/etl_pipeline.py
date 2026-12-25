@@ -101,3 +101,12 @@ def create_summary(df):
         )
         .orderBy(F.desc("ingresos"))
     )
+
+def top_products(df, n):
+    return (df.groupBy("product_name")
+    .agg(
+        F.sum("quantity").alias("quantity"),
+        F.round(F.sum("total_amount"), 2).alias("most_selled")
+    )
+    .orderBy(F.desc("most_selled"))
+    ).limit(n)
