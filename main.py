@@ -6,7 +6,11 @@ from src.etl_pipeline import (create_spark_session,
                               transform_order,
                               load_to_csv,
                               create_summary,
-                              top_products
+                              top_products,
+                              order_by_month,
+                              origen,
+                              descarte,
+                              resumen_sql
 )
 
 
@@ -32,7 +36,7 @@ def main():
         logger.info(f"Limpios: {clean_df.count()}")
 
         #LOAD
-        load_to_csv(clean_df, "data/processed/orders")
+        load_to_csv(clean_df, "data/processed/orders", "order")
         logger.info("Archivo guardado")
 
         #Resumen
@@ -45,8 +49,27 @@ def main():
         top_sellers.show()
 
         #Ejercicio 2
+        order_month = order_by_month(clean_df)
+        order_month.show()
 
-        logger.info("Pipeline finalizado")
+        #Ejercicio 3
+        origen_eje3 = origen(clean_df)
+        origen_eje3.show()
+
+        #Ejercicio 4.1
+        descarte_nt = descarte(raw_df)
+        descarte_nt.show()
+
+        #Ejercicio 4.2
+        load_to_csv(descarte_nt, "data/processed/orders","null_order")
+        logger.info("Archivo guardado")
+
+        #Ejercicio 5
+        summary_sql = resumen_sql(spark, clean_df)
+        summary_sql.show()
+
+
+        # clean_df.printSchema()
 
     except Exception:
         logger.exception("El pipeline fallo")
