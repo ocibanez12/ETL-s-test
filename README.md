@@ -7,8 +7,8 @@ Está basado en el tutorial de Dataquest [Build Your First ETL Pipeline with PyS
 ## Estado
 
 - [x] **Extract:** leer los tres CSV y unirlos
-- [ ] **Transform:** limpiar IDs, precios y fechas; quitar pruebas y duplicados
-- [ ] **Load:** guardar el resultado limpio
+- [x] **Transform:** limpiar IDs, precios y fechas; quitar pruebas y duplicados
+- [x] **Load:** guardar el resultado limpio
 
 ## Estructura
 
